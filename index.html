@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>جدول مباريات كأس أفريقيا 2026</title>
+    <link rel="shortcut icon" href="images-removebg-preview.png" type="image/x-icon">
+    <style>
+        :root {
+            --primary-color: #01411c; /* لون أخضر أفريقي */
+            --accent-color: #fcd116;
+            --bg-color: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .header-logo { width: 130px; margin-bottom: 20px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); }
+
+        .day-section { width: 100%; max-width: 650px; margin-bottom: 30px; }
+
+        .date-title {
+            background: linear-gradient(135deg, var(--primary-color), #006400);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px 12px 0 0;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .match-card {
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .match-card:last-child { border-radius: 0 0 12px 12px; border-bottom: none; }
+        .match-card:hover { background-color: #fffde7; transform: translateX(-5px); }
+
+        .team { display: flex; align-items: center; gap: 12px; width: 40%; font-size: 1.1em; font-weight: 500; }
+        .time-loc { text-align: center; width: 20%; }
+        .time { font-weight: bold; font-size: 1.2em; color: #222; display: block; }
+        .location { font-size: 0.8em; color: #777; margin-top: 4px; }
+
+        /* CSS Flags - رسم الأعلام برمجياً */
+        .flag { width: 36px; height: 24px; border: 1px solid #ddd; flex-shrink: 0; }
+        .f-sen { background: linear-gradient(to right, #00853f 33%, #fdef42 33% 66%, #e31b23 66%); position: relative; }
+        .f-sen::after { content: '★'; color: #00853f; position: absolute; left: 11px; top: -2px; font-size: 14px; }
+        .f-sud { background: linear-gradient(to bottom, #e31b23 33%, #fff 33% 66%, #000 66%); position: relative; }
+        .f-sud::before { content: ''; position: absolute; left: 0; border-top: 12px solid transparent; border-bottom: 12px solid transparent; border-left: 14px solid #007229; }
+        .f-mal { background: linear-gradient(to right, #14b53a 33%, #fcd116 33% 66%, #ce1126 66%); }
+        .f-tun { background: #e41b17; position: relative; border-radius: 2px; }
+        .f-tun::before { content: ''; position: absolute; width: 12px; height: 12px; background: white; border-radius: 50%; left: 11px; top: 6px; }
+        .f-mar { background: #c1272d; position: relative; }
+        .f-mar::after { content: '★'; color: #006233; position: absolute; left: 11px; top: -1px; font-size: 12px; }
+        .f-tan { background: linear-gradient(135deg, #1eb53a 40%, #fcd116 40% 45%, #000 45% 55%, #fcd116 55% 60%, #00a3dd 60%); }
+        .f-saf { background: #000; border: 2px solid green; } /* تبسيط */
+        .f-cam { background: linear-gradient(to right, #007a5e 33%, #ce1126 33% 66%, #fcd116 66%); }
+        .f-egy { background: linear-gradient(to bottom, #ff0000 33%, #ffffff 33% 66%, #000000 66%); }
+        .f-ben { background: linear-gradient(to right, #008751 40%, #fcd116 40%); position: relative; }
+        .f-ben::after { content: ''; position: absolute; right: 0; width: 60%; height: 50%; background: #e8112d; bottom: 0; }
+        .f-nig { background: linear-gradient(to right, #008751 33%, #fff 33% 66%, #008751 66%); }
+        .f-moz { background: #ce1126; border-left: 10px solid #000; }
+
+        /* Modal Styles */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); }
+        .modal-content { background: white; margin: 5% auto; padding: 30px; width: 90%; max-width: 500px; border-radius: 24px; text-align: center; position: relative; animation: slideUp 0.4s ease; }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .close { position: absolute; left: 20px; top: 15px; font-size: 30px; cursor: pointer; color: #bbb; }
+        
+        .stat-bar { background: #eee; border-radius: 20px; height: 24px; margin: 20px 0; overflow: hidden; display: flex; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1); }
+        .bar-fill { height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8em; font-weight: bold; transition: width 1s ease-in-out; }
+        
+        .lineup-container { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .lineup-card { background: #f9f9f9; padding: 12px; border-radius: 12px; border: 1px solid #eee; }
+        .lineup-card h4 { margin: 0 0 8px 0; color: var(--primary-color); font-size: 0.9em; }
+        
+        .fans-tag { background: #fff3cd; color: #856404; padding: 10px; border-radius: 10px; margin: 15px 0; font-size: 0.9em; border: 1px dashed #ffeeba; }
+    </style>
+</head>
+<body>
+
+    <img src="images-removebg-preview.png" alt="شعار البطولة" class="header-logo">
+
+    <div class="day-section">
+        <div class="date-title">السبت 3 يناير</div>
+        <div class="match-card" onclick="openMatch('السنغال', 'السودان', 75, 25, 'طنجة', 'ملعب ممتلئ، أغلبية ساحقة للسنغال', '4-3-3', '5-4-1')">
+            <div class="team"><div class="flag f-sen"></div> <span>السنغال</span></div>
+            <div class="time-loc"><span class="time">17:00</span><span class="location">طنجة</span></div>
+            <div class="team" style="justify-content: flex-end;"><span>السودان</span> <div class="flag f-sud"></div></div>
+        </div>
+        <div class="match-card" onclick="openMatch('مالي', 'تونس', 45, 55, 'الدار البيضاء', 'حضور جماهيري تونسي كبير متوقع', '4-4-2', '4-2-3-1')">
+            <div class="team"><div class="flag f-mal"></div> <span>مالي</span></div>
+            <div class="time-loc"><span class="time">20:00</span><span class="location">الدار البيضاء</span></div>
+            <div class="team" style="justify-content: flex-end;"><span>تونس</span> <div class="flag f-tun"></div></div>
+        </div>
+    </div>
+
+    <div class="day-section">
+        <div class="date-title">الأحد 4 يناير</div>
+        <div class="match-card" onclick="openMatch('المغرب', 'تنزانيا', 88, 12, 'الرباط', '60 ألف مشجع مغربي (توقعات بصخب عالي)', '4-3-3 الهجومية', '4-5-1 الدفاعية')">
+            <div class="team"><div class="flag f-mar"></div> <span>المغرب</span></div>
+            <div class="time-loc"><span class="time">17:00</span><span class="location">الرباط</span></div>
+            <div class="team" style="justify-content: flex-end;"><span>تنزانيا</span> <div class="flag f-tan"></div></div>
+        </div>
+        <div class="match-card" onclick="openMatch('جنوب أفريقيا', 'الكاميرون', 50, 50, 'الرباط', 'مباراة قمة، الجماهير محايدة غالباً', '4-2-3-1', '4-3-3')">
+            <div class="team"><div class="flag f-saf"></div> <span>ج. أفريقيا</span></div>
+            <div class="time-loc"><span class="time">20:00</span><span class="location">الرباط</span></div>
+            <div class="team" style="justify-content: flex-end;"><span>الكاميرون</span> <div class="flag f-cam"></div></div>
+        </div>
+    </div>
+
+    <div class="day-section">
+        <div class="date-title">الاثنين 5 يناير</div>
+        <div class="match-card" onclick="openMatch('مصر', 'بنين', 80, 20, 'أكادير', 'حضور مصري لافت في أكادير', '4-3-3', '4-4-2')">
+            <div class="team"><div class="flag f-egy"></div> <span>مصر</span></div>
+            <div class="time-loc"><span class="time">17:00</span><span class="location">أكادير</span></div>
+            <div class="team" style="justify-content: flex-end;"><span>بنين</span> <div class="flag f-ben"></div></div>
+        </div>
+        <div class="match-card" onclick="openMatch('نيجيريا', 'موزمبيق', 72, 28, 'فاس', 'تشجيع محلي لنيجيريا', '4-4-2 الماسبة', '5-3-2')">
+            <div class="team"><div class="flag f-nig"></div> <span>نيجيريا</span></div>
+            <div class="time-loc"><span class="time">20:00</span><span class="location">فاس</span></div>
+            <div class="team" style="justify-content: flex-end;"><span>موزمبيق</span> <div class="flag f-moz"></div></div>
+        </div>
+    </div>
+
+    <div id="matchModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="m-title" style="color:var(--primary-color)"></h2>
+            <p id="m-stadium" style="color:#666; font-size: 0.9em;"></p>
+            
+            <hr style="border:0; border-top:1px solid #eee; margin:20px 0;">
+            
+            <strong>احتمالات الفوز</strong>
+            <div class="stat-bar">
+                <div id="bar1" class="bar-fill" style="background:#28a745"></div>
+                <div id="bar2" class="bar-fill" style="background:#dc3545"></div>
+            </div>
+
+            <div class="fans-tag">
+                <strong>توقع الجماهير:</strong><br>
+                <span id="m-fans"></span>
+            </div>
+
+            <div class="lineup-container">
+                <div class="lineup-card"><h4 id="t1-name"></h4><span id="t1-form" style="font-size:0.85em"></span></div>
+                <div class="lineup-card"><h4 id="t2-name"></h4><span id="t2-form" style="font-size:0.85em"></span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openMatch(t1, t2, p1, p2, loc, fans, f1, f2) {
+            document.getElementById('m-title').innerText = t1 + " × " + t2;
+            document.getElementById('m-stadium').innerText = "🏟️ ملعب المباراة: " + loc;
+            document.getElementById('m-fans').innerText = fans;
+            
+            document.getElementById('bar1').style.width = p1 + "%";
+            document.getElementById('bar1').innerText = t1 + " " + p1 + "%";
+            document.getElementById('bar2').style.width = p2 + "%";
+            document.getElementById('bar2').innerText = t2 + " " + p2 + "%";
+
+            document.getElementById('t1-name').innerText = t1;
+            document.getElementById('t2-name').innerText = t2;
+            document.getElementById('t1-form').innerText = "التشكيلة: " + f1;
+            document.getElementById('t2-form').innerText = "التشكيلة: " + f2;
+
+            document.getElementById('matchModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('matchModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('matchModal')) closeModal();
+        }
+    </script>
+</body>
+</html>

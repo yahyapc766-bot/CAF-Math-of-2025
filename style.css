@@ -1,0 +1,13 @@
+body{
+    background-color: rgb(255, 255, 255);
+}
+.image-container {
+    display: flex; /* وضع الصور بجانب بعضها */
+    gap: 20px;     /* مسافة بين الصورتين */
+  }
+  
+  .my-image {
+    width: 300px;  /* يمكنك تغيير العرض حسب رغبتك */
+    height: auto;  /* يحافظ على تناسق أبعاد الصورة */
+    border: 1px solid #ccc; /* إطار بسيط للتأكد من مكان الصورة */
+  }
